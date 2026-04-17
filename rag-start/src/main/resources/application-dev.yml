@@ -1,0 +1,99 @@
+# 开发环境配置
+server:
+  port: 8080
+
+# 日志级别
+logging:
+  level:
+    com.rag: info
+    org.springframework: warn
+    org.mybatis.spring.mapper: error
+    org.apache.fury: warn
+
+spring:
+  # 数据源配置
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/rag-knowledge?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true
+    username: root
+    password: root
+    hikari:
+      # 最大连接池数量
+      maximum-pool-size: 20
+      # 最小空闲线程数量
+      minimum-idle: 10
+      # 配置获取连接等待超时的时间
+      connection-timeout: 30000
+      # 校验超时时间
+      validation-timeout: 5000
+      # 空闲连接存活最大时间，默认10分钟
+      idle-timeout: 600000
+      # 此属性控制池中连接的最长生命周期，值0表示无限生命周期，默认30分钟
+      max-lifetime: 1800000
+      # 多久检查一次连接的活性
+      keepalive-time: 30000
+  # Redis 配置
+  data:
+    redis:
+      host: 129.80.201.45
+      port: 6379
+      database: 0
+      password: hpu
+      timeout: 10000ms
+      connect-timeout: 10000ms
+      ssl:
+        enabled: false
+      # 连接池配置 - 针对远程Redis优化
+      lettuce:
+        pool:
+          # 最大连接数
+          max-active: 16
+          # 最大空闲连接数
+          max-idle: 8
+          # 最小空闲连接数
+          min-idle: 2
+          # 连接池阻塞等待超时时间
+          max-wait: 5000ms
+        # 关闭超时
+        shutdown-timeout: 200ms
+  # Spring AI - 开发环境
+  ai:
+    dashscope:
+      api-key: sk-f7d192819c91427d99d7ce25b1e6abc2
+    vectorstore:
+      redis:
+        uri: redis://:hpu@129.80.201.45:6379
+        index: rag-knowledge-index
+        prefix: "rag:doc:"
+        initialize-schema: true
+
+# Redisson 配置
+redisson:
+  keyPrefix:
+  threads: 4
+  nettyThreads: 8
+  singleServerConfig:
+    clientName: cloud-canvas
+    connectionMinimumIdleSize: 8
+    connectionPoolSize: 32
+    idleConnectionTimeout: 10000
+    timeout: 3000
+    subscriptionConnectionPoolSize: 50
+
+# API 文档
+springdoc:
+  api-docs:
+    enabled: true
+
+# 监控端点 - 开发环境全开放
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: ALWAYS
+    logfile:
+      external-file: ./logs/sys-console.log

@@ -1,0 +1,48 @@
+# 生产环境配置
+server:
+  port: 8080
+
+# 日志级别
+logging:
+  level:
+    com.rag: info
+    org.springframework: warn
+    org.mybatis.spring.mapper: error
+    org.apache.fury: warn
+
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: your-prod-password
+      timeout: 5000ms
+      connect-timeout: 3000ms
+  ai:
+    dashscope:
+      api-key: your-prod-api-key
+    vectorstore:
+      redis:
+        uri: redis://:your-prod-password@localhost:6379
+        index: rag-knowledge-index
+        prefix: "rag:doc:"
+        initialize-schema: false
+
+# 验证码
+captcha:
+  enable: true
+
+# API 文档 - 生产环境关闭
+springdoc:
+  api-docs:
+    enabled: false
+
+# 监控端点 - 生产环境限制
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: NEVER

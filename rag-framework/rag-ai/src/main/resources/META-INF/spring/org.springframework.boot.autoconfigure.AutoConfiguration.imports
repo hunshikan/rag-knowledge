@@ -1,0 +1,2 @@
+com.rag.ai.config.SpringAiAutoConfig
+com.rag.ai.config.RedisMemoryConfig

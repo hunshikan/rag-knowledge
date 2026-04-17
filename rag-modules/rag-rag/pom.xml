@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.rag</groupId>
+        <artifactId>rag-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>rag-rag</artifactId>
+    <description>RAG 核心业务模块</description>
+
+    <dependencies>
+        <!-- 依赖 rag-ai -->
+        <dependency>
+            <groupId>com.rag</groupId>
+            <artifactId>rag-ai</artifactId>
+        </dependency>
+        <!-- 依赖 rag-mybatis -->
+        <dependency>
+            <groupId>com.rag</groupId>
+            <artifactId>rag-mybatis</artifactId>
+        </dependency>
+        <!-- Redis -->
+        <dependency>
+            <groupId>com.rag</groupId>
+            <artifactId>rag-redis</artifactId>
+        </dependency>
+        <!-- 测试依赖 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- ArchUnit 架构规则测试 -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.3.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>

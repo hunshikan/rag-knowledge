@@ -1,0 +1,57 @@
+# 测试环境配置
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rag-test
+  profiles:
+    active: test
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  ai:
+    dashscope:
+      api-key: test-key-placeholder
+      chat:
+        options:
+          model: qwen-plus
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+    vectorstore:
+      redis:
+        uri: redis://localhost:6379
+        index: rag-test-index
+        prefix: "rag:test:"
+        initialize-schema: false
+
+# 关闭不需要的配置
+logging:
+  level:
+    root: warn
+    com.rag: info
+
+# MyBatisPlus 配置
+mybatis-plus:
+  mapperPackage: com.rag.**.mapper
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  typeAliasesPackage: com.rag.**.domain,com.rag.**.persistence
+  global-config:
+    dbConfig:
+      idType: AUTO
+
+# RAG 配置
+rag:
+  vectorstore:
+    type: redis
